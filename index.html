@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shareholders VPN | Atom</title>
+    <style>
+        :root { --accent: #00e5ff; --bg: #0a0a0a; --panel: #151515; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 15px; }
+        .card { background: var(--panel); padding: 2.5rem; border-radius: 15px; border: 2px solid var(--accent); width: 100%; max-width: 450px; text-align: center; box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
+        h1 { color: var(--accent); text-transform: uppercase; margin: 0; font-size: 1.5rem; letter-spacing: 2px; }
+        .input-group { margin: 25px 0; display: flex; flex-direction: column; gap: 15px; }
+        label { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; text-align: left; font-weight: bold; }
+        input { padding: 15px; background: #000; color: #fff; border: 1px solid #333; border-radius: 8px; outline: none; font-size: 1.1rem; text-align: center; }
+        input:focus { border-color: var(--accent); }
+        .btn-main { padding: 18px; background: var(--accent); color: black; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 1rem; }
+        .btn-alt { padding: 10px; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; cursor: pointer; margin-top: 10px; font-size: 0.85rem; }
+        .status { margin-top: 25px; font-size: 0.7rem; color: #444; border-top: 1px solid #222; padding-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Shareholders VPN</h1>
+        <div class="input-group">
+            <label>Create URL</label>
+            <input type="text" id="target" placeholder="example.com" autocomplete="off">
+            <button class="btn-main" onclick="launch()">CREATE YOUR WEBSITE</button>
+            <button class="btn-alt" onclick="rotate()">PRESS TO CHANGE YOUR COUNTRY</button>
+        </div>
+        <div class="status">BYPASS: ACTIVE | SERVER: SECURED | COST: $0.00</div>
+    </div>
+
+    <script>
+        let servers = ["us1", "gb1", "de1", "nl1"];
+        let sIdx = 0;
+
+        function rotate() {
+            sIdx = (sIdx + 1) % servers.length;
+            alert("COUNTRY CHANGED TO: " + servers[sIdx].toUpperCase());
+        }
+
+        function launch() {
+            let val = document.getElementById('target').value.trim();
+            if (!val) return alert("Please type a URL!");
+
+            // Fixes "Something went wrong" by cleaning typos like Www./ and trailing slashes
+            let clean = val.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '').split('/')[0];
+            
+            // Direct Tunnel to bypass money-hungry ad pages
+            let finalUrl = "https://www.croxyproxy.com/_proxy/php?u=" + encodeURIComponent("https://" + clean) + "&server=" + servers[sIdx];
+            
+            window.location.href = finalUrl;
+        }
+    </script>
+</body>
+</html>
